@@ -1,0 +1,9 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[workspace]
+resolver = "2"
+members = ["crates/kalshi-client", "crates/market-mirror"]
+
+[workspace.package]
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/agiprolabs/kalshi-stack"

@@ -1,0 +1,29 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "market_mirror"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+tokio = { version = "1", features = ["full"] }
+axum = { version = "0.7", features = ["ws"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+reqwest = { version = "0.12", features = ["json"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-webpki-roots"] }
+# Explicit provider: workspace feature unification can leave rustls with both
+# (or neither) of ring/aws-lc-rs, and the WS task then panics at connect time.
+rustls = { version = "0.23", default-features = false, features = ["ring", "std"] }
+futures-util = "0.3"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+chrono = { version = "0.4", features = ["serde"] }
+anyhow = "1.0"
+fs2 = "0.4"
+rand = "0.8"
+rsa = { version = "0.9", features = ["sha2"] }
+sha2 = "0.10"
+base64 = "0.22"
+tower-http = { version = "0.5", features = ["cors"] }
+parking_lot = "0.12"
+async-trait = "0.1"

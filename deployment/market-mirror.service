@@ -1,0 +1,13 @@
+[Unit]
+Description=Kalshi market mirror + paper exchange
+After=network-online.target
+
+[Service]
+WorkingDirectory=/opt/kalshi-stack
+ExecStart=/opt/kalshi-stack/target/release/mirror_daemon
+Environment=RUST_LOG=info
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
